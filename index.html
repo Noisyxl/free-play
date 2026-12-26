@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>free.play</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Free games on one site.">
+<link rel="icon" href="icon.svg">
+<style>
+@font-face{font-family:Onest;font-weight:100 900;src:url(f/onest.woff2) format("woff2");font-display:swap}
+:root{--ink:#111114;--mu:#62626A;--ln:#E3E3E8;--g:#13803A}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}html{background:#fff}body{font:450 17px/1.5 Onest,system-ui,sans-serif;color:var(--ink);background:#fff;min-height:100dvh;display:flex;flex-direction:column;overflow-x:clip}button,input{font:inherit;color:inherit}a{color:inherit}
+:focus-visible{outline:3px solid var(--g);outline-offset:3px}
+.lg i{font-style:normal;color:#1FA84B}.pd{transform-origin:32px 34px}.lg:hover .pd{animation:pd .5s}@keyframes pd{20%{transform:rotate(-9deg)}45%{transform:rotate(8deg)}70%{transform:rotate(-5deg)}}.pl{transform-origin:32px 28.5px;animation:pl .6s .9s cubic-bezier(.3,1.7,.5,1) both}.lg:hover .pl{animation:p2 .45s cubic-bezier(.3,1.7,.5,1)}@keyframes pl{from{transform:scale(0)}}@keyframes p2{from{transform:scale(.4)}}#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+.c{width:min(1040px,100% - 48px);margin-inline:auto}
+header{padding:26px 0 0}header .c{display:flex;justify-content:center}.lg{display:flex;align-items:center;gap:10px;font-size:26px;font-weight:760;letter-spacing:-.05em;text-decoration:none}.lg svg{width:42px;height:42px;display:block}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:28px 0 36px}
+.bn{position:relative;aspect-ratio:1808/870;width:min(100%,calc((100dvh - 590px)*2.078));min-width:min(100%,560px);margin-inline:auto;filter:drop-shadow(0 22px 34px rgba(17,17,20,.2));transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.bn button{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:url(banner.webp) 0 0/100% 100%;cursor:pointer;animation:in .8s cubic-bezier(.16,.9,.25,1) backwards;animation-delay:calc(var(--i)*80ms + 150ms);transition:filter .5s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.bn.f button{filter:saturate(.55) brightness(.62)}.bn.f button.a{filter:none;transform:translateY(-8px)}
+@keyframes in{from{transform:translateY(var(--y));opacity:0}}
+.bn button:focus-visible{outline:0;filter:none!important;transform:translateY(-8px)}
+h1{text-align:center;font-size:clamp(32px,5vw,58px);line-height:1.04;letter-spacing:-.06em;font-weight:800;margin-top:6px;text-wrap:balance}#e{text-align:center;margin-top:30px;font-size:20px;font-weight:620;letter-spacing:-.02em;color:var(--g);min-height:1.5em}#e span{display:inline-block;animation:up .45s cubic-bezier(.2,.8,.2,1)}@keyframes up{from{opacity:0;transform:translateY(16px)}}
+.s{text-align:center;color:var(--mu);margin-top:10px}
+#gt{width:min(560px,100%);margin:24px auto 0;animation:up .7s .9s cubic-bezier(.2,.8,.2,1) backwards}
+form{display:flex;gap:8px;border:2px solid var(--ink);border-radius:18px;padding:6px;background:#fff}form:focus-within{border-color:var(--g)}#li{flex:1;min-width:0;height:48px;border:0;outline:0;background:none;padding:0 14px}#li::placeholder{color:#74747C}
+.b{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 24px;border:0;border-radius:13px;background:var(--ink);color:#fff;font-weight:620;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .2s,transform .2s}.b:hover{background:var(--g)}.b:active{transform:scale(.97)}.b.q{background:#EFEFF2;color:var(--ink)}.b.q:hover{background:#E1E1E7}
+.er{color:#B3201A;font-size:15px;min-height:24px;margin-top:9px;text-align:center}.hp{text-align:center;color:var(--mu);font-size:15px}.sh{animation:sk .35s}@keyframes sk{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.fw{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+#in{margin-top:34px}#in h2{font-size:clamp(24px,2.6vw,34px);font-weight:780;letter-spacing:-.05em;margin:0 0 16px}.ht{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:54px}.ht a{display:flex;flex-direction:column;justify-content:flex-end;min-height:132px;padding:16px;border-radius:16px;background:var(--a);color:#fff;text-decoration:none;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}.ht a:hover,.gd a:hover .im{transform:translateY(-5px);box-shadow:0 18px 28px -12px rgba(17,17,20,.45)}.ht b{font-size:22px;font-weight:760;letter-spacing:-.04em;line-height:1.08}.ht small{font-size:14px;margin-top:5px}
+.tb{display:flex;gap:16px;justify-content:space-between;align-items:center;margin-bottom:14px}.tb h2{margin:0!important}#q{width:300px;height:48px;border:2px solid var(--ink);border-radius:14px;padding:0 15px;background:#fff}#q::placeholder{color:#74747C}#ck{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:22px}#ck button{height:38px;padding:0 14px;border:1px solid var(--ln);border-radius:99px;background:#fff;cursor:pointer;font-size:14.5px;font-weight:560;white-space:nowrap}#ck button:hover{border-color:var(--ink)}#ck .a{background:var(--ink);color:#fff}
+.gd{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 16px}.gd a{text-decoration:none;min-width:0}.im{display:block;position:relative;aspect-ratio:16/10;border-radius:13px;overflow:hidden;background:#ECECF0;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}.im img{width:100%;height:100%;object-fit:cover;display:block}.im i{position:absolute;left:8px;bottom:8px;background:#fff;border-radius:99px;font-style:normal;font-size:12px;font-weight:640;padding:3px 9px}.gd b{display:block;font-weight:680;font-size:17px;letter-spacing:-.03em;margin-top:10px;line-height:1.2}.gd p{color:var(--mu);font-size:14px;line-height:1.4;margin-top:3px}#no{color:var(--mu);padding:20px 0 40px}
+.on .bn{width:min(100%,760px)}.on main{justify-content:flex-start}.on .c{width:min(1200px,100% - 48px)}body.on{padding-right:0}
+footer{color:var(--mu);font-size:13px;text-align:center;padding:0 24px 116px}@media(min-width:1100px){body{padding-right:290px}}
+.on footer{padding-top:20px;padding-bottom:36px}
+@media(max-width:640px){body{font-size:16px}.c{width:calc(100% - 28px)}main{justify-content:flex-start;padding-top:34px}.bn{width:100%;filter:drop-shadow(0 12px 18px rgba(17,17,20,.2))}#e{margin-top:24px;font-size:17px;min-height:3em;display:grid;place-items:center}h1{font-size:43px}#gt form{flex-direction:column;border:0;padding:0}#li{flex:none;width:100%;height:54px;border:2px solid var(--ink);border-radius:15px}#li:focus{border-color:var(--g)}form .b{height:54px;border-radius:15px}.fw .b{width:100%;height:54px}.on .c{width:calc(100% - 28px)}.ht,.gd{grid-template-columns:1fr 1fr;gap:12px}.gd{gap:22px 12px}.ht a{min-height:112px;padding:13px}.ht b{font-size:18px}.ht small{font-size:13px}.tb{display:block}#q{width:100%;margin-top:12px}#ck{flex-wrap:nowrap;overflow-x:auto;margin-inline:-14px;padding-inline:14px;scrollbar-width:none}#ck button{flex:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><div class="c"><a class="lg" href="#" aria-label="free.play"><svg aria-hidden="true" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#2BD45F"/><g class="pd"><path d="M19 16.500H45C54 16.500 57 27 58 38C58.800 47.500 51 50.500 46.500 44L43.500 40H20.500L17.500 44C13 50.500 5.200 47.500 6 38C7 27 10 16.500 19 16.500z" fill="#111114"/><path class="pl" d="M27.04 22.0L39.0 28.5L27.04 35.0z" fill="#fff" stroke="#fff" stroke-width="2.86" stroke-linejoin="round"/><path d="M17.500 24.500v8M13.500 28.500h8" stroke="#2BD45F" stroke-width="3.200" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="46.500" cy="28.500" r="3.300" fill="#2BD45F"/></g></svg><span>free<i>.</i>play</span></a></div></header><canvas id="fx" aria-hidden="true"></canvas>
+<main class="c"><div class="bn" id="bn"></div><p id="e"></p><h1 id="h"></h1><p class="s" id="s"></p><div id="gt" hidden></div><div id="in" hidden></div></main>
+<footer>GTA VI is not free and is not here. Names and pictures belong to their owners. Not connected to the game makers.</footer>
+<script src="data.js"></script>
+<script>
+const PIC=i=>'g/'+i+'.webp',$=q=>document.querySelector(q),K='freeplay1',E=[[0,0],[265,109],[500,314],[740,547],[968,775],[1203,1003],[1437,1250],[1655,1460],[1808,1808]];
+let S={n:0};try{S={...S,...JSON.parse(localStorage.getItem(K)||'{}')}}catch(e){}if(S.n&&!S.a)S={n:0};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}},pc=x=>(x/18.08).toFixed(2)+'%';
+$('#bn').innerHTML=['Pac-Man','Tetris','Minecraft','GTA VI','The Sims','Need for Speed','Sonic','Zelda'].map((g,i)=>`<button aria-label="${g}" style="--i:${i};--y:${i%2?'-':''}34%;clip-path:polygon(${pc(E[i][0])} 0,${pc(E[i+1][0])} 0,${pc(E[i+1][1])} 100%,${pc(E[i][1])} 100%)"></button>`).join('');
+const B=[...document.querySelectorAll('.bn button')];let cur=-1,hold=0;
+const N=GAMES.length+HITS.length,say=t=>{$('#e').innerHTML='<span></span>';$('#e span').textContent=t};$('#h').innerHTML=N+' free games.<br>One site.';
+function pick(i){if(i==cur)return;cur=i;$('#bn').classList.toggle('f',i>=0);B.forEach((b,k)=>b.classList.toggle('a',k==i));if(S.n<2)say(LINES[i]||'The games you love are waiting.')}
+B.forEach((b,i)=>{b.onmouseenter=()=>{hold=Date.now()+4000;pick(i)};b.onfocus=()=>{hold=Date.now()+4000;pick(i)};b.onclick=()=>{if(S.n<2){hold=Date.now()+5000;pick(i);const l=$('#li');if(l&&matchMedia('(hover:hover)').matches)l.focus()}}});
+$('#bn').onmouseleave=()=>{hold=0;if(S.n>1)pick(-1)};
+// the light walks from game to game until the site is open
+const ORD=[3,2,4,0,5,7,1,6];let o=0;setTimeout(()=>{const go=()=>{if(S.n<2&&Date.now()>hold&&!document.hidden)pick(ORD[o++%8])};go();setInterval(go,3200)},2600);
+const RX=/^(?:https?:\/\/)?(?:www\.|mobile\.)?(?:x|twitter)\.com\/([A-Za-z0-9_]+)\/status\/(\d+)/i;
+function check(v){const m=v.trim().match(RX);if(!m)return'That is not a post link. On X press Share, then Copy link';const own=ACCOUNTS.find(a=>a.toLowerCase()==m[1].toLowerCase()),p=POSTS.find(p=>(p.match(RX)||[])[2]==m[2]);S.a=p?p.match(RX)[1]:own;return S.a?'':'This post does not open the site. Use the post that sent you here'}
+let went=0;
+function ui(){const g=$('#gt');document.body.classList.toggle('on',S.n>1);g.hidden=S.n>1;$('#in').hidden=S.n<2;
+ if(S.n==0){$('#s').textContent='Paste the X post that brought you here.';g.innerHTML='<form novalidate><input id="li" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://x.com/.../status/..." aria-label="Post link"><button class="b">Open</button></form><p class="er" role="alert"></p><p class="hp">No link? Any post by us works.</p>';
+  $('#gt form').onsubmit=e=>{e.preventDefault();const t=check($('#li').value);if(t){$('.er').textContent=t;const f=$('#gt form');f.classList.remove('sh');void f.offsetWidth;f.classList.add('sh');return}S.n=1;save();ui()}}
+ else if(S.n==1){$('#s').textContent='Link accepted. Last step: follow @'+S.a+' on X and come back.';g.innerHTML=`<div class="fw"><a class="b" id="fo" href="https://x.com/intent/follow?screen_name=${S.a}" target="_blank" rel="noopener">Follow @${S.a}</a>${went?'<button class="b q" id="fk">I followed, open it</button>':''}</div>`;
+  $('#fo').onclick=()=>{setTimeout(()=>{went=1;ui()},700)};if(went)$('#fk').onclick=()=>{S.n=2;save();cur=-2;pick(-1);ui()}}
+ else{say('You’re in.');$('#s').textContent='Every game below is free to play. Some sell extras.';
+ const kinds=['All',...new Set(GAMES.map(g=>g.k))];$('#in').innerHTML='<h2>Big names, free</h2><div class="ht">'+HITS.map(h=>`<a href="${h[2]}" target="_blank" rel="noopener" style="--a:${h[3]}"><b>${h[0]}</b><small>${h[1]}</small></a>`).join('')+'</div><div class="tb"><h2>Which game do you miss?</h2><input id="q" type="search" placeholder="Try Doom, Tetris or chess" aria-label="Search games"></div><div id="ck">'+kinds.map(k=>`<button>${k}</button>`).join('')+'</div><div class="gd" id="gd"></div><p id="no" hidden>No match yet. Try another word.</p>';
+ let kd='All';const dr=()=>{const q=$('#q').value.trim().toLowerCase(),L=GAMES.filter(g=>(kd=='All'||g.k==kd)&&(!q||(g.n+' '+g.c+' '+g.k+' '+g.l).toLowerCase().includes(q)));$('#gd').innerHTML=L.map(g=>`<a href="${g.u}" target="_blank" rel="noopener"><span class="im"><img src="${PIC(g.i)}" alt="" loading="lazy" decoding="async">${g.c?`<i>Like ${g.c}</i>`:''}</span><b>${g.n}</b><p>${g.l}</p></a>`).join('');$('#no').hidden=L.length>0;document.querySelectorAll('#ck button').forEach(b=>{b.classList.toggle('a',b.textContent==kd);b.setAttribute('aria-pressed',b.textContent==kd)})};
+ $('#q').oninput=dr;$('#ck').onclick=e=>{if(e.target.tagName=='BUTTON'){kd=e.target.textContent;dr()}};dr()}}
+// things from games fall on the right and pile up; a pad on legs runs below and eats the coins
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const cv=$('#fx'),x=cv.getContext('2d'),im=new Image();im.src='things.webp';let W,H,D,wide,X0,X1,sz,cap,mx=-999,my=-999,px=0,py=0;
+ const fit=()=>{D=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;wide=W>=1100;X0=wide?W-292:W*.42;X1=W-6;sz=wide?128:78;cap=wide?19:5};fit();addEventListener('resize',fit);
+ addEventListener('mousemove',e=>{px=e.clientX-mx;py=e.clientY-my;mx=e.clientX;my=e.clientY});
+ const A=[],C=[],F=[];let kind=[1,2,5,3,7,4,6,8,0],kn=0,next=.9,cn=3,T=0,last=0,r={x:-90,d:1,j:0,v:0};
+ const add=()=>{const s=sz*(.86+Math.random()*.26);A.push({k:kind[kn++%9],s,r:s*.37,x:X0+s*.4+Math.random()*(X1-X0-s*.8),y:-s,vx:(Math.random()-.5)*60,vy:60,a:Math.random()*6.28,w:(Math.random()-.5)*4,o:0})};
+ const pic=(k,row,X,Y,s,a,f,al)=>{x.save();x.globalAlpha=al;x.translate(X,Y);x.rotate(a);x.scale(f,1);x.drawImage(im,k*240,row*240,240,240,-s/2,-s/2,s,s);x.restore()};
+ const step=h=>{A.forEach(p=>{p.vy+=1500*h;p.x+=p.vx*h;p.y+=p.vy*h;p.a+=p.w*h;if(p.o)p.o+=h*3.5;const d=Math.hypot(p.x-mx,p.y-my);if(d<p.r+16&&d>0){p.vx+=(p.x-mx)/d*70+px*4;p.vy+=(p.y-my)/d*70+py*4}});
+  for(let q=0;q<4;q++){for(let i=0;i<A.length;i++)for(let j=i+1;j<A.length;j++){const a=A[i],b=A[j],dx=b.x-a.x,dy=b.y-a.y,m=a.r+b.r,d2=dx*dx+dy*dy;if(d2<m*m&&d2>0){const d=Math.sqrt(d2),nx=dx/d,ny=dy/d,o=(m-d)/2*.8;a.x-=nx*o;a.y-=ny*o;b.x+=nx*o;b.y+=ny*o;const v=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;if(v<0){const i2=-v*.58;a.vx-=nx*i2;a.vy-=ny*i2;b.vx+=nx*i2;b.vy+=ny*i2}const t=(b.vx-a.vx)*-ny+(b.vy-a.vy)*nx;a.w+=t*.0006;b.w+=t*.0006;a.w*=.985;b.w*=.985}}
+   A.forEach(p=>{const L=X0+p.r,Q=X1-p.r,B=H-4-p.r;if(p.x<L){p.x=L;p.vx=Math.abs(p.vx)*.35}if(p.x>Q){p.x=Q;p.vx=-Math.abs(p.vx)*.35}if(p.y>B){p.y=B;if(p.vy>0)p.vy*=-.28;p.vx*=.9;p.w=p.w*.8+p.vx/p.r*.2}})}
+  A.forEach(p=>{p.vx*=.995;if(Math.abs(p.vy)<14&&Math.abs(p.vx)<9){p.vx*=.85;p.w*=.8}});for(let i=A.length-1;i>=0;i--)if(A[i].o>1)A.splice(i,1)};
+ const tick=t=>{requestAnimationFrame(tick);const h=Math.min(.033,(t-last)/1000||0);last=t;if(!im.complete||document.hidden)return;x.setTransform(D,0,0,D,0,0);x.clearRect(0,0,W,H);if(S.n>1)return;T+=h;
+  if(T>next){next=T+(A.length<cap-3?.42:2.3);add();const live=A.filter(p=>!p.o);if(live.length>cap){const p=live[0];p.o=.01}}
+  step(h/2);step(h/2);px*=.8;py*=.8;
+  A.forEach(p=>pic(p.k,0,p.x,p.y,p.s*(p.o?1+p.o*.35:1),p.a,1,p.o?Math.max(0,1-p.o):1));
+  if(S.n>1)return;
+  // the runner
+  const s=wide?112:84,end=X0-s*.34;if(T>cn&&C.length<3){cn=T+1.5;const c=Math.max(50,Math.min(end-30,r.x+r.d*(130+Math.random()*(wide?260:90))));C.push({x:c,y:H-(wide?330:210),v:0,b:0})}
+  r.x+=r.d*(wide?190:115)*h;if(r.x>end&&r.d>0){r.d=-1;A.forEach(p=>{const q=Math.hypot(p.x-X0,p.y-H);if(q<260){p.vx+=(260-q)*1.5;p.vy-=(260-q)*2.4;p.w+=2}})}if(r.x<s*.3&&r.d<0)r.d=1;
+  const near=C.find(c=>(c.x-r.x)*r.d>20&&(c.x-r.x)*r.d<95&&c.y<H-60&&c.v>=0);if(near&&!r.j)r.v=-430,r.j=.01;if(r.j||r.v){r.j+=r.v*h;r.v+=1500*h;if(r.j>=0){r.j=0;r.v=0}}
+  for(let i=C.length-1;i>=0;i--){const c=C[i];c.v+=900*h;c.y+=c.v*h;if(c.y>H-24){c.y=H-24;c.v*=-.45}if(Math.abs(c.x-r.x)<s*.38&&c.y>H-s*1.1+r.j){F.push({x:c.x,y:H-s*.95,t:0});C.splice(i,1)}else pic(0,0,c.x,c.y,wide?52:42,0,Math.cos(T*5+c.x)||.1,1)}
+  pic(Math.floor(T*15)%8,1,r.x,H-s*.36+r.j,s,0,r.d,1);
+  for(let i=F.length-1;i>=0;i--){const f=F[i];f.t+=h*1.3;if(f.t>1){F.splice(i,1);continue}x.globalAlpha=1-f.t;x.fillStyle='#D98A00';x.font='800 26px Onest';x.textAlign='center';x.fillText('+1',f.x,f.y-f.t*46);x.globalAlpha=1}};
+ requestAnimationFrame(tick)}
+say('The games you love are waiting.');ui();$('.lg').onclick=e=>{e.preventDefault();scrollTo({top:0,behavior:'smooth'})};
+</script></body></html>
