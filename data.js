@@ -1,7 +1,5 @@
-// ACCOUNTS: any post of these accounts opens the site.
-// POSTS: single posts of other people that open it too.
-const ACCOUNTS=['noisyb0y1'];
-const POSTS=[];
+// FOLLOW: the X account the visitor follows to open the site. Any X post link is accepted.
+const FOLLOW='Sprytixl';
 const LINES=["Pac-Man: free in your browser.","Tetris: free in your browser.","Minecraft Classic: free in your browser.","GTA VI costs money. These don’t.","The Sims 4: the base game is free.","Love Need for Speed? 12 free racers inside.","Love Sonic? Try Open Surge, it is free.","Love Zelda? 17 free RPGs inside."];
 // name, line, link, colour
 const HITS=[["Pac-Man","The 2010 Google version, in your browser","https://www.google.com/logos/2010/pacman10-i.html","#1B1B6E"],
