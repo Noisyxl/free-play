@@ -38,7 +38,7 @@ footer{color:var(--mu);font-size:13px;text-align:center;padding:0 24px 84px}
 <script src="data.js"></script>
 <script>
 const PIC=i=>'g/'+i+'.webp',$=q=>document.querySelector(q),K='freeplay1',E=[[0,0],[265,109],[500,314],[740,547],[968,775],[1203,1003],[1437,1250],[1655,1460],[1808,1808]];
-let S={n:0};try{S={...S,...JSON.parse(localStorage.getItem(K)||'{}')}}catch(e){}
+let S={n:0};try{S={...S,...JSON.parse(localStorage.getItem(K)||'{}')}}catch(e){}S.n=2;
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}},pc=x=>(x/18.08).toFixed(2)+'%';
 $('#bn').innerHTML=['Pac-Man','Tetris','Minecraft','GTA VI','The Sims','Need for Speed','Sonic','Zelda'].map((g,i)=>`<button aria-label="${g}" style="--i:${i};--y:${i%2?'-':''}34%;clip-path:polygon(${pc(E[i][0])} 0,${pc(E[i+1][0])} 0,${pc(E[i+1][1])} 100%,${pc(E[i][1])} 100%)"></button>`).join('');
 const B=[...document.querySelectorAll('.bn button')];let cur=-1,hold=0;
@@ -48,21 +48,9 @@ B.forEach((b,i)=>{b.onmouseenter=()=>{hold=Date.now()+4000;pick(i)};b.onfocus=()
 $('#bn').onmouseleave=()=>{hold=0;if(S.n>1)pick(-1)};
 // the light walks from game to game until the site is open
 const ORD=[3,2,4,0,5,7,1,6];let o=0;setTimeout(()=>{const go=()=>{if(S.n<2&&Date.now()>hold&&!document.hidden)pick(ORD[o++%8])};go();setInterval(go,3200)},2600);
-const RX=/^(?:https?:\/\/)?(?:www\.|mobile\.)?(?:x|twitter)\.com\/([A-Za-z0-9_]+)\/status\/(\d+)/i;
-const check=v=>RX.test(v.trim())?'':'That is not a post link. On X press Share, then Copy link';
-let went=0,real=0,note='';const U='https://x.com/intent/follow?screen_name='+FOLLOW,win=()=>{S.n=2;save();cur=-2;pick(-1);ui();scrollTo(0,0)};
-// real check: X tells the server if this person follows the account. Without the server keys the site opens when the visitor comes back
-const back=new URLSearchParams(location.search).get('x');if(back){history.replaceState(null,'',location.pathname);if(back=='ok'&&S.n)S.n=2,save();else if(back=='no')went=2,note='You do not follow @'+FOLLOW+' yet. Follow, and the site opens by itself.';else if(back=='deny')note='X needs your OK to see the follow. Nothing is posted for you.';else if(back=='err')real=-1}
-let busy=0;async function look(){if(busy||S.n!=1)return;if(real<1){win();return}busy=1;const m=$('#nt');if(m)m.textContent='Checking with X...';let j={};try{j=await(await fetch('/api/check',{method:'POST'})).json()}catch(e){j={error:1}}busy=0;if(j.following||j.error)win();else if(j.login)location.href='/api/login';else{note='Not yet. X says you do not follow @'+FOLLOW+'.';ui()}}
-let gone=0;const ret=()=>{if(gone&&!document.hidden&&Date.now()-gone>1200){gone=0;setTimeout(look,500)}};addEventListener('focus',ret);document.addEventListener('visibilitychange',ret);
-if(real==0&&location.protocol!='file:')fetch('/api/status').then(r=>r.json()).then(j=>{if(j.ready){real=1;if(S.n==1)ui()}}).catch(()=>{});
+const win=()=>{S.n=2;save();cur=-2;pick(-1);ui();scrollTo(0,0)};
 function ui(){const g=$('#gt');document.body.classList.toggle('on',S.n>1);g.hidden=S.n>1;$('#in').hidden=S.n<2;
- if(S.n==0){$('#s').textContent='Paste the X post that brought you here and take them all.';g.innerHTML='<form novalidate><input id="li" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://x.com/.../status/..." aria-label="Post link"><button class="b">Open</button></form><p class="er" role="alert"></p><p class="hp">No link? Any post on X works.</p>';
-  $('#gt form').onsubmit=e=>{e.preventDefault();const t=check($('#li').value);if(t){$('.er').textContent=t;const f=$('#gt form');f.classList.remove('sh');void f.offsetWidth;f.classList.add('sh');return}S.n=1;save();ui()}}
- else if(S.n==1){const login=real==1&&went!=2;$('#v').textContent='Your '+N+' games are ready. One follow opens them all.';$('#s').textContent=login?'Sign in with X. If you follow @'+FOLLOW+', it opens at once.':'Follow @'+FOLLOW+' and come back. The site opens by itself.';
- g.innerHTML=`<div class="tz" aria-hidden="true">${[0,3,4,1,10,2,8].map(i=>`<img src="${PIC(GAMES[i].i)}" alt="">`).join('')}<svg viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="#fff" stroke-width="2.600"/><rect x="4" y="10" width="16" height="11" rx="3" fill="#fff"/></svg></div><div class="fw">${login?'<a class="b" href="/api/login">Continue with X</a>':`<a class="b" id="fo" href="${U}" target="_blank" rel="noopener">Follow @${FOLLOW}</a>`}${!login&&(went||real==1)?`<button class="b q" id="fk">${real==1?'Check again':'I followed, open it'}</button>`:''}</div><p class="hp" id="nt" role="status">${note}</p>`;
-  const f=$('#fo');if(f)f.onclick=()=>{gone=Date.now();if(real<1)setTimeout(()=>{went=1;if(S.n==1&&!$('#fk'))ui()},900)};const k=$('#fk');if(k)k.onclick=look}
- else{say('You’re in.');$('#s').textContent='Every game below is free to play. Some sell extras.';
+  {say('All free, no sign up here.');$('#s').textContent='Every game below is free to play. Some sell extras.';
  const kinds=['All',...new Set(GAMES.map(g=>g.k))];$('#in').innerHTML='<h2>Big names, free</h2><div class="ht">'+HITS.map(h=>`<a href="${h[2]}" target="_blank" rel="noopener" style="--a:${h[3]}"><b>${h[0]}</b><small>${h[1]}</small></a>`).join('')+'</div><div class="tb"><h2>Which game do you miss?</h2><input id="q" type="search" placeholder="Try Doom, Tetris or chess" aria-label="Search games"></div><div id="ck">'+kinds.map(k=>`<button>${k}</button>`).join('')+'</div><div class="gd" id="gd"></div><p id="no" hidden>No match yet. Try another word.</p>';
  let kd='All';const dr=()=>{const q=$('#q').value.trim().toLowerCase(),L=GAMES.filter(g=>(kd=='All'||g.k==kd)&&(!q||(g.n+' '+g.c+' '+g.k+' '+g.l).toLowerCase().includes(q)));$('#gd').innerHTML=L.map(g=>`<a href="${g.u}" target="_blank" rel="noopener"><span class="im"><img src="${PIC(g.i)}" alt="" loading="lazy" decoding="async">${g.c?`<i>Like ${g.c}</i>`:''}</span><b>${g.n}</b><p>${g.l}</p></a>`).join('');$('#no').hidden=L.length>0;document.querySelectorAll('#ck button').forEach(b=>{b.classList.toggle('a',b.textContent==kd);b.setAttribute('aria-pressed',b.textContent==kd)})};
  $('#q').oninput=dr;$('#ck').onclick=e=>{if(e.target.tagName=='BUTTON'){kd=e.target.textContent;dr()}};dr()}}
